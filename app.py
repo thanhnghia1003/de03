@@ -15,7 +15,7 @@ def get_db_connection():
 
 @app.route("/")
 def index():
-    return '<h1>Hello from Python Flask - De 03!</h1><a href="/users">Xem danh sach Users</a>'
+    return '<h1>Hello from Python Flask 123 - De 03!</h1><a href="/users">Xem danh sach Users</a>'
 
 @app.route("/users")
 def get_users():

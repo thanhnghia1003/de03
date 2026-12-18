@@ -3,4 +3,4 @@ CREATE TABLE IF NOT EXISTS user (
     name VARCHAR(255) NOT NULL
 );
 
-INSERT INTO user (name) VALUES ('Nguyen Van A'), ('Tran Thi B');
+INSERT INTO user (name) VALUES ('Ho Thanh Nghia'), ('Tran Thi B');
