@@ -25,6 +25,11 @@ jobs:
         run: python -m py_compile app.py
 
       - name: Deploy to Render
-        if: secrets.RENDER_DEPLOY_HOOK != ''
-        run: curl -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}"
-        
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          if [ -n "$RENDER_DEPLOY_HOOK" ]; then
+            curl -sf -X POST "$RENDER_DEPLOY_HOOK"
+          else
+            echo "RENDER_DEPLOY_HOOK not set, skipping deploy"
+          fi
